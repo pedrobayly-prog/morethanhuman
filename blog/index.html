@@ -1,0 +1,19 @@
+---
+layout: default
+title: Blog
+description: Artículos sobre jornada laboral, NOM-035, liderazgo y capacitación para empresas en México, por More Than Human.
+---
+<section class="dark">
+<div class="wrap" style="padding-top:80px;padding-bottom:64px">
+<p class="eyebrow" style="color:#EF5742">Blog de More Than Human</p>
+<h1 class="h" style="margin:0;font-size:clamp(48px,7vw,88px);line-height:1">Equipos más sanos, productivos y humanos</h1>
+<p style="margin:24px 0 0;max-width:640px;font-size:18px;line-height:1.6;color:#cfcfcf">Cada semana, ideas prácticas sobre la jornada de 40 horas, la NOM-035, el liderazgo y la capacitación de tu equipo.</p>
+</div>
+</section>
+<section style="background:#f2f2f2">
+<div class="wrap sec" style="padding-top:72px">
+<div class="grid">
+{% for post in site.posts %}{% include post-card.html post=post %}{% endfor %}
+</div>
+</div>
+</section>
