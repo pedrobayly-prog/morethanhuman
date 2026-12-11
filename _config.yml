@@ -7,11 +7,17 @@ baseurl: ""
 permalink: /blog/:title/
 whatsapp: "525610402811"
 whatsapp_display: "56 1040 2811"
+logo: /assets/img/logo-mth.png
 plugins:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
 feed:
   path: blog/feed.xml
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/og-mth.png
 exclude:
   - README.md
