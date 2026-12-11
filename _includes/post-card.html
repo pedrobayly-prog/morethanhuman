@@ -1,0 +1,8 @@
+<a class="post-card" href="{{ include.post.url | relative_url }}">
+<div class="cover c-{{ include.post.cover_color | default: 'black' }}"><p class="h">{{ include.post.cover_word }}</p></div>
+<div class="body">
+<p class="cat">{{ include.post.category_label }}</p>
+<h3>{{ include.post.title }}</h3>
+<p class="meta">{{ include.post.author | default: 'Lizbeth Martínez' }}{% if include.post.read_time %} · {{ include.post.read_time }} min de lectura{% endif %}</p>
+</div>
+</a>

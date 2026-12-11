@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<section class="dark">
+<div style="max-width:820px;margin:0 auto;padding:72px 24px 64px">
+<p style="margin:0 0 20px;font-size:14px"><a href="{{ '/blog/' | relative_url }}" style="color:#9a9a9a;text-decoration:none">Blog</a> <span style="color:#555">/</span> <span style="color:#EF5742;font-weight:600">{{ page.category_label }}</span></p>
+<h1 class="h" style="margin:0;font-size:clamp(40px,6vw,72px);line-height:1">{{ page.title }}</h1>
+<div style="margin-top:32px;display:flex;align-items:center;gap:14px">
+<img src="{{ '/assets/img/lizbeth-martinez.jpg' | relative_url }}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;display:block">
+<div style="font-size:15px;line-height:1.4"><p style="margin:0;font-weight:600">{{ page.author | default: 'Lizbeth Martínez' }}</p><p style="margin:0;color:#9a9a9a">{% assign m = page.date | date: '%-m' | minus: 1 %}{% assign meses = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre' | split: ',' %}{{ page.date | date: '%-d' }} de {{ meses[m] }} de {{ page.date | date: '%Y' }}{% if page.read_time %} · {{ page.read_time }} min de lectura{% endif %}</p></div>
+</div>
+</div>
+</section>
+<article class="article">
+{{ content }}
+<div class="cta-box">
+<p>{{ page.cta | default: '¿Quieres que te ayudemos con esto en tu empresa? Escríbenos.' }}</p>
+<a class="btn" href="https://wa.me/{{ site.whatsapp }}">Escríbenos por WhatsApp</a>
+</div>
+<p class="note">Este artículo es informativo y no sustituye una opinión legal. Si tu caso la necesita, te ponemos en contacto con un abogado laboral aliado.</p>
+</article>
+<section style="max-width:820px;margin:0 auto;padding:24px 24px 80px">
+<div style="background:#f2f2f2;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+<img src="{{ '/assets/img/lizbeth-martinez.jpg' | relative_url }}" alt="Lizbeth Martínez" style="width:120px;height:120px;object-fit:cover;display:block;flex:none">
+<div style="flex:1 1 360px;min-width:0">
+<p style="margin:0;font-size:13px;font-weight:700;color:#c2412c;text-transform:uppercase;letter-spacing:.06em">Sobre la autora</p>
+<p style="margin:6px 0 8px;font-size:20px;font-weight:700">Lizbeth Martínez</p>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#333">Directora General de More Than Human. Lleva más de 25 años en Recursos Humanos: ha dirigido reclutamiento a nivel nacional, búsquedas de ejecutivos y proyectos de desarrollo organizacional. Escribe sobre cómo construir equipos más sanos, productivos y humanos.</p>
+</div>
+</div>
+</section>
+{% assign related = site.posts | where_exp: "p", "p.url != page.url" %}
+{% if related.size > 0 %}
+<section style="background:#f2f2f2">
+<div class="wrap sec" style="padding-top:80px;padding-bottom:80px">
+<h2 class="h h2" style="margin-bottom:32px;font-size:44px">Sigue leyendo</h2>
+<div class="grid">
+{% for post in related limit:3 %}{% include post-card.html post=post %}{% endfor %}
+</div>
+</div>
+</section>
+{% endif %}
