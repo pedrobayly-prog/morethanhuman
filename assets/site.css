@@ -13,7 +13,7 @@ a{color:#c2412c}a:hover{color:#8f2c1c}
 .eyebrow{margin:0 0 16px;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
 .sec{padding-top:104px;padding-bottom:104px}
 .h2{margin:0;font-size:clamp(40px,5vw,64px);line-height:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
 .row{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
 .row>*{min-width:0}
 .site-header{background:#000;border-bottom:1px solid #222;position:sticky;top:0;z-index:10}
