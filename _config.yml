@@ -1,0 +1,17 @@
+title: More Than Human
+description: Cumplimiento laboral y desarrollo de personas. Jornada de 40 horas, NOM-035, headhunting ejecutivo, desarrollo de líderes y capacitación empresarial.
+lang: es-MX
+timezone: America/Mexico_City
+url: "https://pedrobayly-prog.github.io"
+baseurl: "/morethanhuman"
+permalink: /blog/:title/
+whatsapp: "525610402811"
+whatsapp_display: "56 1040 2811"
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+feed:
+  path: blog/feed.xml
+exclude:
+  - README.md
